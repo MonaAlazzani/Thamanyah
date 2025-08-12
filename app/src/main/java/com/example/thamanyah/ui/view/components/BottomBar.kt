@@ -6,6 +6,7 @@ import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -31,17 +32,25 @@ fun BottomBar(
     ) {
         items.forEach { (key, icon) ->
             val selected = currentSelected == key
-            NavigationBarItem(
-                selected = selected,
-                onClick = { onItemSelected(key) },
-                icon = {
-                    Icon(
-                        imageVector = icon,
-                        contentDescription = key,
-                        tint = if (selected) Color.White else Color.Gray
+                   NavigationBarItem(
+                        selected = selected,
+                        onClick = { onItemSelected(key) },
+                        icon = {
+                            Icon(
+                                imageVector = icon,
+                                contentDescription = key,
+                                tint = if (selected) Color.White else Color.Gray
+                            )
+                        },
+                        colors = NavigationBarItemDefaults.colors(
+                            selectedIconColor = Color.White,
+                            unselectedIconColor = Color.Gray,
+                            selectedTextColor = Color.Transparent,
+                            unselectedTextColor = Color.Transparent,
+                            indicatorColor = Color.Transparent // هذه تحدد لون الخلفية عند التحديد
+                        )
                     )
-                }
-            )
+
         }
     }
 }
